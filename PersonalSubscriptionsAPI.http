@@ -1,0 +1,11 @@
+@PersonalSubscriptionsAPI_HostAddress = http://localhost:5150
+
+GET {{PersonalSubscriptionsAPI_HostAddress}}/health
+Accept: application/json
+
+###
+
+GET {{PersonalSubscriptionsAPI_HostAddress}}/api
+Accept: application/json
+
+###

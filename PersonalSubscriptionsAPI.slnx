@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PersonalSubscriptionsAPI.csproj" />
+  <Project Path="PersonalSubscriptionsAPI.Tests/PersonalSubscriptionsAPI.Tests.csproj" />
+</Solution>
