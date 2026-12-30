@@ -36,6 +36,13 @@ GET http://localhost:5150/api
 dotnet test PersonalSubscriptionsAPI.slnx
 ```
 
+## Subscriptions API
+
+- `GET/POST /api/subscriptions`
+- `GET/PUT/DELETE /api/subscriptions/{id}`
+
+SQLite database `subscriptions.db` is created on first run in Development (see `appsettings.json`).
+
 ## Repo layout
 
 - **This folder** — Visual Studio solution, source, tests, `cursor/` workflow, and **git root**.

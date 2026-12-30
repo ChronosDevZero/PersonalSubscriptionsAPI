@@ -9,3 +9,6 @@
 | 2026-12-28 | Tests: `dotnet test PersonalSubscriptionsAPI.slnx` (from inner folder) |
 | 2026-12-28 | **Arc completed:** API foundation |
 | 2026-12-28 | Git/README/`.gitignore` on **inner** solution folder (GitHub Desktop path) |
+| 2026-12-28 | **Arc started:** Subscriptions data & CRUD (3 tasks) |
+| 2026-12-28 | Arc 2 tasks completed: EF + SQLite, CRUD API, 3 integration tests |
+| 2026-12-30 | **Arc completed:** Subscriptions data & CRUD |

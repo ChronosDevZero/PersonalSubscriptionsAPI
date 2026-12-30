@@ -8,13 +8,13 @@
 
 ## Active arc
 
-_None — arc **API foundation** completed 2026-12-28. Plan next arc when ready._
+_None_ — last completed: **[Subscriptions data & CRUD](arcs/subscriptions-data-crud.md)** (2026-12-30)
 
 ---
 
 ## Active task
 
-_None_
+_None_ — **next:** plan arc 3 (e.g. JWT auth + user-scoped subscriptions; see [`architecture/deferred-after-current-arcs.md`](architecture/deferred-after-current-arcs.md))
 
 ---
 

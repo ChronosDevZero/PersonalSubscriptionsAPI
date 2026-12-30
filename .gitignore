@@ -21,6 +21,9 @@ project.fragment.lock.json
 # User secrets & local config
 secrets.json
 appsettings.*.local.json
+*.db
+*.db-shm
+*.db-wal
 
 # OS
 Thumbs.db
