@@ -1,20 +1,29 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PersonalSubscriptionsAPI.Contracts.Subscriptions;
 using PersonalSubscriptionsAPI.Data;
+using PersonalSubscriptionsAPI.Extensions;
 using PersonalSubscriptionsAPI.Models;
 
 namespace PersonalSubscriptionsAPI.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/subscriptions")]
 public class SubscriptionsController(AppDbContext db) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<SubscriptionResponse>>> GetAll(CancellationToken cancellationToken)
     {
+        if (TryGetCurrentUserId() is not { } userId)
+        {
+            return Unauthorized();
+        }
+
         var items = await db.Subscriptions
             .AsNoTracking()
+            .Where(s => s.UserId == userId)
             .OrderBy(s => s.Name)
             .ToListAsync(cancellationToken);
 
@@ -24,8 +33,13 @@ public class SubscriptionsController(AppDbContext db) : ControllerBase
     [HttpGet("{id:guid}")]
     public async Task<ActionResult<SubscriptionResponse>> GetById(Guid id, CancellationToken cancellationToken)
     {
+        if (TryGetCurrentUserId() is not { } userId)
+        {
+            return Unauthorized();
+        }
+
         var entity = await db.Subscriptions.AsNoTracking()
-            .FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
+            .FirstOrDefaultAsync(s => s.Id == id && s.UserId == userId, cancellationToken);
 
         if (entity is null)
         {
@@ -40,9 +54,15 @@ public class SubscriptionsController(AppDbContext db) : ControllerBase
         [FromBody] CreateSubscriptionRequest request,
         CancellationToken cancellationToken)
     {
+        if (TryGetCurrentUserId() is not { } userId)
+        {
+            return Unauthorized();
+        }
+
         var entity = new Subscription
         {
             Id = Guid.NewGuid(),
+            UserId = userId,
             Name = request.Name,
             Amount = request.Amount,
             Currency = request.Currency,
@@ -66,7 +86,12 @@ public class SubscriptionsController(AppDbContext db) : ControllerBase
         [FromBody] UpdateSubscriptionRequest request,
         CancellationToken cancellationToken)
     {
-        var entity = await db.Subscriptions.FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
+        if (TryGetCurrentUserId() is not { } userId)
+        {
+            return Unauthorized();
+        }
+
+        var entity = await db.Subscriptions.FirstOrDefaultAsync(s => s.Id == id && s.UserId == userId, cancellationToken);
         if (entity is null)
         {
             return NotFound();
@@ -89,7 +114,12 @@ public class SubscriptionsController(AppDbContext db) : ControllerBase
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
     {
-        var entity = await db.Subscriptions.FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
+        if (TryGetCurrentUserId() is not { } userId)
+        {
+            return Unauthorized();
+        }
+
+        var entity = await db.Subscriptions.FirstOrDefaultAsync(s => s.Id == id && s.UserId == userId, cancellationToken);
         if (entity is null)
         {
             return NotFound();
@@ -100,4 +130,6 @@ public class SubscriptionsController(AppDbContext db) : ControllerBase
 
         return NoContent();
     }
+
+    private Guid? TryGetCurrentUserId() => User.TryGetUserId();
 }

@@ -4,11 +4,11 @@
 
 | Item | Current state | Likely arc / task |
 |------|----------------|-------------------|
-| **Authentication** | `UseAuthorization()` in `Program.cs` but **no** `AddAuthentication()`, no JWT, no users | Auth arc: Identity or JWT, `[Authorize]`, policies |
-| **Authorization rules** | No `[Authorize]` on controllers; all endpoints are public | Same arc: protect `/api/subscriptions` |
+| **Authentication** | JWT bearer + register/login shipped | Done arc 3 task 1 |
+| **Authorization rules** | `[Authorize]` on subscriptions | Done arc 3 task 2 |
 | **HTTPS in production** | Dev cert + `UseHttpsRedirection()` only | Deploy/README notes, HSTS in non-Dev |
 | **OpenAPI UI** | `MapOpenApi()` only — JSON spec, no Scalar/Swagger UI page | Optional polish task |
-| **Multi-user data** | Subscriptions not scoped to a user id | After auth: filter by `UserId` |
+| **Multi-user data** | — | `UserId` + scoped queries (arc 3 task 2) |
 | **Summary / reporting** | No aggregate endpoints | Later feature arc |
 
 Update this file when an item is shipped or when a new arc adds another placeholder.

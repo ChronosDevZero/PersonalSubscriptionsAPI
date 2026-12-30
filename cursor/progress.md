@@ -12,3 +12,7 @@
 | 2026-12-28 | **Arc started:** Subscriptions data & CRUD (3 tasks) |
 | 2026-12-28 | Arc 2 tasks completed: EF + SQLite, CRUD API, 3 integration tests |
 | 2026-12-30 | **Arc completed:** Subscriptions data & CRUD |
+| 2026-12-30 | **Arc started:** JWT auth & user-scoped subscriptions (3 tasks) |
+| 2026-12-30 | Arc 3 task 1: JWT, `AppUser`, register/login, migration `AddAppUsers` |
+| 2026-12-30 | Arc 3 task 2: `UserId` on subscriptions, `[Authorize]`, scoped CRUD; 5 tests passing |
+| 2026-12-30 | Arc 3 task 3: README auth docs; **Arc completed:** JWT auth & user-scoped subscriptions |

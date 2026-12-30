@@ -28,4 +28,8 @@ public class Subscription
     public string? Notes { get; set; }
 
     public DateTimeOffset CreatedAt { get; set; }
+
+    public Guid UserId { get; set; }
+
+    public AppUser? User { get; set; }
 }

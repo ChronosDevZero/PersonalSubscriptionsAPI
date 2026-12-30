@@ -5,6 +5,27 @@ Accept: application/json
 
 ###
 
+# @name registerUser
+POST {{PersonalSubscriptionsAPI_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "you@example.com",
+  "password": "Password1!"
+}
+
+###
+
+POST {{PersonalSubscriptionsAPI_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "you@example.com",
+  "password": "Password1!"
+}
+
+###
+
 GET {{PersonalSubscriptionsAPI_HostAddress}}/api
 Accept: application/json
 
@@ -12,12 +33,14 @@ Accept: application/json
 
 GET {{PersonalSubscriptionsAPI_HostAddress}}/api/subscriptions
 Accept: application/json
+Authorization: Bearer {{registerUser.response.body.$.accessToken}}
 
 ###
 
 # @name createSubscription
 POST {{PersonalSubscriptionsAPI_HostAddress}}/api/subscriptions
 Content-Type: application/json
+Authorization: Bearer {{registerUser.response.body.$.accessToken}}
 
 {
   "name": "Spotify",
@@ -33,5 +56,6 @@ Content-Type: application/json
 
 GET {{PersonalSubscriptionsAPI_HostAddress}}/api/subscriptions/{{createSubscription.response.body.$.id}}
 Accept: application/json
+Authorization: Bearer {{registerUser.response.body.$.accessToken}}
 
 ###

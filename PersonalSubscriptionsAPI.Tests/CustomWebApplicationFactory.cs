@@ -17,6 +17,10 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
             config.AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["ConnectionStrings:Default"] = $"Data Source={_dbPath}",
+                ["Jwt:Issuer"] = "PersonalSubscriptionsAPI.Tests",
+                ["Jwt:Audience"] = "PersonalSubscriptionsAPI.Tests",
+                ["Jwt:SigningKey"] = "TestSigningKey_OnlyForIntegrationTests_32+",
+                ["Jwt:ExpirationMinutes"] = "60",
             });
         });
     }
