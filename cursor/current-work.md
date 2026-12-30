@@ -8,13 +8,13 @@
 
 ## Active arc
 
-_None_ — last completed: **[JWT auth & user-scoped subscriptions](arcs/jwt-auth-and-scoped-subscriptions.md)** (2026-12-30)
+_None_ — portfolio project **finished** 2026-12-30 (hub `cursor/projects/finished/personal-finance-subscriptions-api.md`).
 
 ---
 
 ## Active task
 
-_None_ — optional polish: OpenAPI UI, or plan portfolio finish / next roadmap project (see hub `cursor/roadmap.md`).
+_None_
 
 ---
 

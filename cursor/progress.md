@@ -16,3 +16,4 @@
 | 2026-12-30 | Arc 3 task 1: JWT, `AppUser`, register/login, migration `AddAppUsers` |
 | 2026-12-30 | Arc 3 task 2: `UserId` on subscriptions, `[Authorize]`, scoped CRUD; 5 tests passing |
 | 2026-12-30 | Arc 3 task 3: README auth docs; **Arc completed:** JWT auth & user-scoped subscriptions |
+| 2026-12-30 | **Portfolio piece complete** — hub card moved to `finished/`; README final pass |
